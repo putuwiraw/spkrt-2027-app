@@ -1,500 +1,498 @@
 {
-  "data": {
-    "items": [
-      {
-        "term": "Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027",
-        "category": "Konsep Dasar SPKRT",
-        "definition": "Survei pengeluaran konsumsi rumah tangga di wilayah perkotaan dan perdesaan untuk memperoleh gambaran pola konsumsi masyarakat terkini sebagai bahan utama penyusunan paket komoditas dan diagram timbang dalam penghitungan Indeks Harga Konsumen (IHK).",
-        "keywords": [
-          "SPKRT",
-          "survei",
-          "pola konsumsi",
-          "IHK",
-          "SBH"
-        ],
-        "source": "Buku 2, halaman i; Buku 3, halaman 3 dan 6"
-      },
-      {
-        "term": "Indeks Harga Konsumen (IHK)",
-        "category": "Konsep Dasar SPKRT",
-        "definition": "Indikator yang penghitungan tahun dasarnya akan diperbarui melalui hasil SPKRT 2027. SPKRT menyediakan data konsumsi rumah tangga dan paket komoditas sebagai bahan dasar penghitungan IHK.",
-        "keywords": [
-          "IHK",
-          "indeks harga",
-          "inflasi",
-          "deflasi",
-          "tahun dasar"
-        ],
-        "source": "Buku 2, halaman 1; Buku 3, halaman 6"
-      },
-      {
-        "term": "Paket komoditas",
-        "category": "Konsep Dasar SPKRT",
-        "definition": "Kumpulan komoditas yang digunakan dalam penghitungan IHK. SPKRT 2027 bertujuan menghasilkan paket komoditas terbaru.",
-        "keywords": [
-          "komoditas",
-          "commodity basket",
-          "IHK"
-        ],
-        "source": "Buku 2, halaman 1; Buku 3, halaman 6"
-      },
-      {
-        "term": "Diagram timbang",
-        "category": "Konsep Dasar SPKRT",
-        "definition": "Bobot yang digunakan dalam penghitungan IHK dan diperbarui berdasarkan data pengeluaran konsumsi rumah tangga yang dikumpulkan melalui SPKRT 2027.",
-        "keywords": [
-          "bobot",
-          "penimbang",
-          "IHK"
-        ],
-        "source": "Buku 2, halaman 1; Buku 3, halaman 6"
-      },
-      {
-        "term": "Rumah tangga",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Satu atau sekelompok orang yang mendiami sebagian atau seluruh bangunan fisik/sensus dan biasanya tinggal bersama serta makan dari satu dapur. Satu dapur berarti pengelolaan kebutuhan makan dan minum dilakukan secara bersama. Satu rumah tangga dapat terdiri atas satu keluarga atau lebih.",
-        "keywords": [
-          "ruta",
-          "rumah tangga",
-          "satu dapur",
-          "keluarga"
-        ],
-        "source": "Buku 2, halaman 14–15"
-      },
-      {
-        "term": "Anggota Rumah Tangga (ART)",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Semua orang yang biasanya bertempat tinggal di suatu rumah tangga dan/atau makan dari satu dapur, baik yang sedang berada di rumah maupun sementara tidak berada di rumah pada saat pendataan. ART merupakan gabungan ARTE dan ARTL.",
-        "keywords": [
-          "ART",
-          "anggota rumah tangga",
-          "satu dapur"
-        ],
-        "source": "Buku 2, halaman 15–16"
-      },
-      {
-        "term": "Anggota Rumah Tangga Ekonomi (ARTE)",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Anggota rumah tangga yang umumnya mempunyai hubungan keluarga dengan Kepala Rumah Tangga atau pasangan Kepala Rumah Tangga, tinggal bersama, serta makan dari satu dapur. Kebutuhan konsumsi barang/jasa ARTE diperhitungkan sebagai konsumsi rumah tangga.",
-        "keywords": [
-          "ARTE",
-          "anggota ekonomi",
-          "keluarga",
-          "KRT"
-        ],
-        "source": "Buku 2, halaman 16–17"
-      },
-      {
-        "term": "Anggota Rumah Tangga Lainnya (ARTL)",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Anggota rumah tangga yang tidak mempunyai hubungan keluarga dengan Kepala Rumah Tangga, tetapi tinggal atau menginap dan makan di rumah tangga tersebut karena ikatan kerja atau hubungan dibayar/membayar, baik dalam bentuk uang maupun barang. Contohnya orang mondok, asisten rumah tangga, sopir, dan tukang kebun yang menginap.",
-        "keywords": [
-          "ARTL",
-          "pekerja rumah tangga",
-          "orang mondok",
-          "asisten rumah tangga"
-        ],
-        "source": "Buku 2, halaman 27"
-      },
-      {
-        "term": "Kepala Rumah Tangga (KRT)",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Salah seorang anggota rumah tangga yang bertanggung jawab terhadap kebutuhan sehari-hari rumah tangga atau anggota rumah tangga yang dianggap, dituakan, atau ditunjuk sebagai kepala rumah tangga.",
-        "keywords": [
-          "KRT",
-          "kepala keluarga",
-          "kepala rumah tangga"
-        ],
-        "source": "Buku 2, halaman 17"
-      },
-      {
-        "term": "ARTE dewasa",
-        "category": "Rumah Tangga dan Anggota Rumah Tangga",
-        "definition": "Anggota Rumah Tangga Ekonomi yang berusia 13 tahun atau lebih. Dalam pedoman, ARTE dewasa menggunakan VPKRT27-BLp untuk mencatat pengeluaran pribadinya di luar rumah yang sering kali tidak diketahui secara rinci oleh anggota rumah tangga lainnya.",
-        "keywords": [
-          "ARTE dewasa",
-          "13 tahun",
-          "VPKRT27-BLp",
-          "pengeluaran pribadi"
-        ],
-        "source": "Buku 2, halaman 8; Buku 3, halaman 33–34"
-      },
-      {
-        "term": "Pengeluaran rumah tangga",
-        "category": "Pengeluaran Rumah Tangga",
-        "definition": "Pengeluaran rumah tangga yang dicatat dalam SPKRT 2027 terdiri atas pengeluaran konsumsi dan pengeluaran bukan konsumsi.",
-        "keywords": [
-          "pengeluaran",
-          "konsumsi",
-          "bukan konsumsi"
-        ],
-        "source": "Buku 2, halaman 10; Buku 3, halaman 33–34"
-      },
-      {
-        "term": "Pengeluaran konsumsi",
-        "category": "Pengeluaran Rumah Tangga",
-        "definition": "Pengeluaran atas seluruh barang/jasa yang diperoleh, dipakai, atau dibayar oleh rumah tangga dan digunakan untuk memenuhi kebutuhan konsumsi rumah tangga tersebut, tidak termasuk untuk keperluan usaha dan investasi.",
-        "keywords": [
-          "konsumsi",
-          "barang",
-          "jasa",
-          "kebutuhan rumah tangga"
-        ],
-        "source": "Buku 3, halaman 34"
-      },
-      {
-        "term": "Pengeluaran bukan konsumsi",
-        "category": "Pengeluaran Rumah Tangga",
-        "definition": "Pengeluaran atas seluruh barang/jasa yang digunakan rumah tangga untuk memenuhi kepentingan lainnya selain kebutuhan konsumsi rumah tangga, seperti pengeluaran untuk investasi dan keperluan modal usaha.",
-        "keywords": [
-          "bukan konsumsi",
-          "investasi",
-          "modal usaha"
-        ],
-        "source": "Buku 3, halaman 36"
-      },
-      {
-        "term": "Pengeluaran bukan konsumsi bukan untuk usaha",
-        "category": "Pengeluaran Rumah Tangga",
-        "definition": "Pengeluaran bukan konsumsi yang tidak ditujukan untuk usaha rumah tangga. Contohnya investasi, pembelian tanah atau bangunan, surat berharga, menabung, pesta yang tidak dikonsumsi rumah tangga, denda, pemberian kepada pihak lain, kehilangan uang/barang, premi asuransi, kontribusi dana pensiun, dan perbaikan besar rumah yang menambah nilai jual.",
-        "keywords": [
-          "bukan usaha",
-          "investasi",
-          "premi asuransi",
-          "sumbangan",
-          "perbaikan rumah"
-        ],
-        "source": "Buku 3, halaman 36"
-      },
-      {
-        "term": "Pengeluaran bukan konsumsi untuk usaha rumah tangga",
-        "category": "Pengeluaran Rumah Tangga",
-        "definition": "Pengeluaran bukan konsumsi yang berkaitan dengan kegiatan usaha rumah tangga, seperti pembelian bahan baku usaha, pembayaran utang usaha beserta bunganya jika ada, pembayaran sewa lahan/bangunan/peralatan untuk usaha, dan pembayaran pajak usaha.",
-        "keywords": [
-          "pengeluaran usaha",
-          "bahan baku",
-          "utang usaha",
-          "sewa alat",
-          "pajak usaha"
-        ],
-        "source": "Buku 3, halaman 36"
-      },
-      {
-        "term": "Konsep pemakaian",
-        "category": "Konsep Penghitungan Konsumsi",
-        "definition": "Konsep penghitungan pengeluaran konsumsi berdasarkan jumlah nilai seluruh barang/jasa yang benar-benar habis dikonsumsi atau dipakai oleh rumah tangga selama periode referensi survei. Digunakan untuk konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau pada VPKRT27-HR, VPKRT27-HRp, dan VPKRT27-LK.",
-        "keywords": [
-          "pemakaian",
-          "habis dikonsumsi",
-          "HR",
-          "HRp",
-          "LK"
-        ],
-        "source": "Buku 3, halaman 34–35"
-      },
-      {
-        "term": "Konsep akuisisi",
-        "category": "Konsep Penghitungan Konsumsi",
-        "definition": "Konsep penghitungan pengeluaran konsumsi berdasarkan nilai seluruh barang yang diperoleh dan/atau dikuasai secara fisik serta jasa yang telah digunakan/dikonsumsi rumah tangga selama periode referensi survei. Penghitungan tidak memperhatikan status pembayaran, sistem pembayaran, apakah barang sudah digunakan, maupun cara perolehannya. Digunakan untuk konsumsi bukan bahan makanan, makanan jadi, minuman, rokok, dan tembakau pada VPKRT27-BL, VPKRT27-BLp, dan VPKRT27-S.",
-        "keywords": [
-          "akuisisi",
-          "perolehan",
-          "dikuasai",
-          "BL",
-          "BLp",
-          "S"
-        ],
-        "source": "Buku 3, halaman 35–36"
-      },
-      {
-        "term": "Referensi waktu survei",
-        "category": "Periode Referensi dan Pencatatan",
-        "definition": "Waktu pemantauan atau periode survei yang digunakan sebagai batasan waktu untuk mencatat pengeluaran konsumsi rumah tangga. Untuk SPKRT 2027 ditetapkan satu tahun kalender, yaitu Januari–Desember 2027, yang dibagi menjadi empat triwulan.",
-        "keywords": [
-          "referensi waktu",
-          "periode survei",
-          "kalender 2027",
-          "triwulan"
-        ],
-        "source": "Buku 3, halaman 36–37"
-      },
-      {
-        "term": "Periode pencatatan konsumsi makanan",
-        "category": "Periode Referensi dan Pencatatan",
-        "definition": "Pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau menggunakan referensi periode survei selama satu minggu pada bulan ketiga dari masing-masing triwulan.",
-        "keywords": [
-          "satu minggu",
-          "bulan ketiga",
-          "makanan",
-          "HR",
-          "HRp"
-        ],
-        "source": "Buku 3, halaman 37"
-      },
-      {
-        "term": "Pencatatan pengeluaran bulanan",
-        "category": "Periode Referensi dan Pencatatan",
-        "definition": "Pengisian VPKRT27-BL dan VPKRT27-BLp dilakukan setiap bulan oleh rumah tangga terpilih selama satu triwulan. Kuesioner ini mencatat pengeluaran konsumsi bukan makanan dan pengeluaran bukan konsumsi.",
-        "keywords": [
-          "bulanan",
-          "BL",
-          "BLp",
-          "bukan makanan"
-        ],
-        "source": "Buku 2, halaman 8–10"
-      },
-      {
-        "term": "VPKRT27-BL",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner yang digunakan untuk mencatat pengeluaran konsumsi bukan makanan (selain bahan makanan, makanan jadi, minuman, rokok, dan tembakau) serta pengeluaran bukan konsumsi bulanan rumah tangga terpilih.",
-        "keywords": [
-          "BL",
-          "kuesioner bulanan",
-          "bukan makanan",
-          "bukan konsumsi"
-        ],
-        "source": "Buku 2, halaman 8–9"
-      },
-      {
-        "term": "VPKRT27-BLp",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner yang digunakan oleh anggota rumah tangga berusia 13 tahun atau lebih untuk mencatat pengeluaran pribadinya yang sering kali tidak diketahui secara rinci oleh Kepala Rumah Tangga atau ibu rumah tangga.",
-        "keywords": [
-          "BLp",
-          "pengeluaran pribadi",
-          "ARTE dewasa"
-        ],
-        "source": "Buku 2, halaman 8–9"
-      },
-      {
-        "term": "VPKRT27-HR",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner untuk mencatat rincian pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau rumah tangga secara harian selama satu minggu.",
-        "keywords": [
-          "HR",
-          "harian",
-          "makanan",
-          "minuman",
-          "tembakau"
-        ],
-        "source": "Buku 3, halaman 12–13 dan 33–34"
-      },
-      {
-        "term": "VPKRT27-HRp",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner untuk mencatat pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau ARTE dewasa ketika berada di luar rumah atau untuk keperluan pribadi yang tidak diketahui ARTE lainnya, secara harian selama satu minggu.",
-        "keywords": [
-          "HRp",
-          "ARTE dewasa",
-          "luar rumah",
-          "harian"
-        ],
-        "source": "Buku 3, halaman 12–13 dan 33–34"
-      },
-      {
-        "term": "VPKRT27-KK",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Dokumen untuk mencatat konversi kuantitas satuan lokal ke satuan standar serta estimasi nilai barang non-pembelian, seperti produksi sendiri atau pemberian.",
-        "keywords": [
-          "KK",
-          "konversi",
-          "satuan lokal",
-          "satuan standar",
-          "non-pembelian"
-        ],
-        "source": "Buku 3, halaman 12–13"
-      },
-      {
-        "term": "VPKRT27-LK",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner untuk mencatat rekapitulasi nilai konsumsi makanan, minuman, dan tembakau selama seminggu melalui agregasi VPKRT27-HR dan VPKRT27-HRp.",
-        "keywords": [
-          "LK",
-          "rekapitulasi",
-          "agregasi",
-          "HR",
-          "HRp"
-        ],
-        "source": "Buku 3, halaman 12–13"
-      },
-      {
-        "term": "VPKRT27-S",
-        "category": "Dokumen dan Kuesioner",
-        "definition": "Kuesioner untuk mencatat pengeluaran triwulanan yang terlewat dari VPKRT27-BL dan VPKRT27-BLp, karakteristik sosial ekonomi, pendapatan rumah tangga, serta kondisi dan fasilitas tempat tinggal.",
-        "keywords": [
-          "S",
-          "triwulanan",
-          "cross-check",
-          "pendapatan",
-          "sosial ekonomi"
-        ],
-        "source": "Buku 3, halaman 11–13 dan 32–33"
-      },
-      {
-        "term": "Pengeluaran konsumsi bukan makanan",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Pengeluaran konsumsi rumah tangga selain pengeluaran untuk bahan makanan, makanan jadi, minuman, rokok, dan tembakau. Contohnya sabun cuci, sabun mandi, produk perawatan diri, barang tahan lama, pembayaran listrik, uang muka, dan biaya perpanjangan STNK.",
-        "keywords": [
-          "bukan makanan",
-          "barang tahan lama",
-          "listrik",
-          "sabun",
-          "BL"
-        ],
-        "source": "Buku 2, halaman 8–9"
-      },
-      {
-        "term": "Barang tahan lama (durable goods)",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Barang yang masa manfaat atau penggunaannya relatif panjang. Dalam pedoman diberikan contoh televisi, kulkas, dan mesin cuci sebagai barang tahan lama yang pengeluarannya dicatat.",
-        "keywords": [
-          "durable goods",
-          "barang tahan lama",
-          "televisi",
-          "kulkas",
-          "mesin cuci"
-        ],
-        "source": "Buku 2, halaman 8–9"
-      },
-      {
-        "term": "Pemberian dari rumah tangga lain",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Cara perolehan barang/jasa yang diterima dari rumah tangga lain tanpa memberikan imbalan atau pembayaran apa pun. Nilainya diperkirakan berdasarkan harga umum yang berlaku untuk barang/jasa sejenis.",
-        "keywords": [
-          "pemberian",
-          "hadiah",
-          "hibah",
-          "rumah tangga lain"
-        ],
-        "source": "Buku 2, halaman 33–34; Buku 3, halaman 87–88"
-      },
-      {
-        "term": "Pemberian dari pihak lain selain rumah tangga",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Cara perolehan barang/jasa yang diterima dari institusi, organisasi, atau pihak selain rumah tangga tanpa imbalan atau pembayaran. Contohnya pemerintah, tempat ibadah, organisasi kemasyarakatan, LSM, partai politik, perusahaan, sekolah, atau lembaga lainnya. Nilainya diperkirakan berdasarkan harga umum barang/jasa sejenis.",
-        "keywords": [
-          "pemberian pihak lain",
-          "institusi",
-          "organisasi",
-          "bantuan"
-        ],
-        "source": "Buku 3, halaman 87–88"
-      },
-      {
-        "term": "Diberikan kepada pihak lain",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Barang/jasa yang diperoleh atau dimiliki rumah tangga tetapi tidak dikonsumsi atau dimanfaatkan oleh rumah tangga karena diberikan kepada pihak lain, seperti rumah tangga lain, lembaga, organisasi, panti asuhan, atau tempat ibadah. Nilainya diperkirakan berdasarkan harga umum barang/jasa sejenis.",
-        "keywords": [
-          "diberikan",
-          "sumbangan",
-          "hadiah",
-          "pihak lain"
-        ],
-        "source": "Buku 2, halaman 34; Buku 3, halaman 88"
-      },
-      {
-        "term": "Produksi sendiri",
-        "category": "Jenis Pengeluaran dan Cara Perolehan",
-        "definition": "Barang hasil produksi rumah tangga yang diperoleh bukan melalui pembelian. Dalam pedoman, barang hasil produksi sendiri termasuk cara perolehan lainnya dan nilainya diperkirakan berdasarkan harga umum yang berlaku untuk barang sejenis.",
-        "keywords": [
-          "produksi sendiri",
-          "non-pembelian",
-          "hasil produksi"
-        ],
-        "source": "Buku 2, halaman 34; Buku 3, halaman 88"
-      },
-      {
-        "term": "Satuan lokal",
-        "category": "Satuan dan Konversi",
-        "definition": "Satuan kuantitas setempat yang digunakan untuk menyatakan jumlah barang. VPKRT27-KK digunakan untuk mengonversi kuantitas dari satuan lokal menjadi satuan standar.",
-        "keywords": [
-          "satuan lokal",
-          "ukuran setempat",
-          "konversi"
-        ],
-        "source": "Buku 3, halaman 12–13"
-      },
-      {
-        "term": "Satuan standar",
-        "category": "Satuan dan Konversi",
-        "definition": "Satuan baku yang menjadi tujuan konversi kuantitas barang dari satuan lokal melalui dokumen VPKRT27-KK.",
-        "keywords": [
-          "satuan standar",
-          "konversi kuantitas",
-          "KK"
-        ],
-        "source": "Buku 3, halaman 12–13"
-      },
-      {
-        "term": "Nilai barang non-pembelian",
-        "category": "Satuan dan Konversi",
-        "definition": "Estimasi nilai barang yang diperoleh tanpa pembelian, misalnya dari produksi sendiri atau pemberian. Untuk pemberian dan cara perolehan tertentu, pedoman mengarahkan perkiraan nilai berdasarkan harga umum yang berlaku untuk barang/jasa sejenis.",
-        "keywords": [
-          "non-pembelian",
-          "estimasi nilai",
-          "harga umum",
-          "pemberian"
-        ],
-        "source": "Buku 3, halaman 12–13 dan 87–88"
-      },
-      {
-        "term": "Akuisisi barang",
-        "category": "Konsep Penghitungan Konsumsi",
-        "definition": "Proses diperolehnya barang dan/atau barang dikuasai secara fisik oleh rumah tangga. Dalam konsep akuisisi, proses akuisisi barang harus terjadi dalam periode referensi survei agar nilainya dihitung.",
-        "keywords": [
-          "akuisisi barang",
-          "perolehan",
-          "penguasaan fisik"
-        ],
-        "source": "Buku 3, halaman 35"
-      },
-      {
-        "term": "Penggunaan jasa",
-        "category": "Konsep Penghitungan Konsumsi",
-        "definition": "Dalam konsep akuisisi, akuisisi jasa terjadi ketika jasa tersebut digunakan. Jika jasa belum atau tidak digunakan dalam periode referensi survei, nilai pengeluaran konsumsinya tidak dihitung meskipun telah dibayar.",
-        "keywords": [
-          "jasa",
-          "akuisisi jasa",
-          "penggunaan jasa"
-        ],
-        "source": "Buku 3, halaman 35"
-      },
-      {
-        "term": "Jenis pasar",
-        "category": "Tempat Memperoleh Barang dan Jasa",
-        "definition": "Keterangan mengenai jenis pasar atau tempat memperoleh barang/jasa yang dicatat pada kuesioner. Buku 2 menjelaskan kategori seperti pasar tradisional dan pasar modern.",
-        "keywords": [
-          "jenis pasar",
-          "tempat memperoleh",
-          "pasar tradisional",
-          "pasar modern"
-        ],
-        "source": "Buku 2, halaman 34–35"
-      },
-      {
-        "term": "Pasar tradisional",
-        "category": "Tempat Memperoleh Barang dan Jasa",
-        "definition": "Tempat usaha yang ditata, dibangun, dan dikelola oleh pemerintah, pemerintah daerah, swasta, BUMN/BUMD, berupa toko/kios, los, dan tenda yang dimiliki/dikelola pedagang kecil dan menengah, swadaya masyarakat, atau koperasi serta UMK-M, dengan proses jual beli melalui tawar-menawar.",
-        "keywords": [
-          "pasar tradisional",
-          "tawar-menawar",
-          "kios",
-          "los"
-        ],
-        "source": "Buku 2, halaman 34–35"
-      },
-      {
-        "term": "Pasar modern",
-        "category": "Tempat Memperoleh Barang dan Jasa",
-        "definition": "Toko fisik dengan sistem pelayanan mandiri yang menjual berbagai jenis barang secara eceran, mencakup makanan maupun bukan makanan. Bentuknya dapat berupa supermarket, hypermarket, atau grosir/perkulakan.",
-        "keywords": [
-          "pasar modern",
-          "supermarket",
-          "hypermarket",
-          "perkulakan"
-        ],
-        "source": "Buku 2, halaman 35"
-      }
-    ]
-  }
+  "items": [
+    {
+      "term": "Survei Pola Konsumsi Rumah Tangga (SPKRT) 2027",
+      "category": "Konsep Dasar SPKRT",
+      "definition": "Survei pengeluaran konsumsi rumah tangga di wilayah perkotaan dan perdesaan untuk memperoleh gambaran pola konsumsi masyarakat terkini sebagai bahan utama penyusunan paket komoditas dan diagram timbang dalam penghitungan Indeks Harga Konsumen (IHK).",
+      "keywords": [
+        "SPKRT",
+        "survei",
+        "pola konsumsi",
+        "IHK",
+        "SBH"
+      ],
+      "source": "Buku 2, halaman i; Buku 3, halaman 3 dan 6"
+    },
+    {
+      "term": "Indeks Harga Konsumen (IHK)",
+      "category": "Konsep Dasar SPKRT",
+      "definition": "Indikator yang penghitungan tahun dasarnya akan diperbarui melalui hasil SPKRT 2027. SPKRT menyediakan data konsumsi rumah tangga dan paket komoditas sebagai bahan dasar penghitungan IHK.",
+      "keywords": [
+        "IHK",
+        "indeks harga",
+        "inflasi",
+        "deflasi",
+        "tahun dasar"
+      ],
+      "source": "Buku 2, halaman 1; Buku 3, halaman 6"
+    },
+    {
+      "term": "Paket komoditas",
+      "category": "Konsep Dasar SPKRT",
+      "definition": "Kumpulan komoditas yang digunakan dalam penghitungan IHK. SPKRT 2027 bertujuan menghasilkan paket komoditas terbaru.",
+      "keywords": [
+        "komoditas",
+        "commodity basket",
+        "IHK"
+      ],
+      "source": "Buku 2, halaman 1; Buku 3, halaman 6"
+    },
+    {
+      "term": "Diagram timbang",
+      "category": "Konsep Dasar SPKRT",
+      "definition": "Bobot yang digunakan dalam penghitungan IHK dan diperbarui berdasarkan data pengeluaran konsumsi rumah tangga yang dikumpulkan melalui SPKRT 2027.",
+      "keywords": [
+        "bobot",
+        "penimbang",
+        "IHK"
+      ],
+      "source": "Buku 2, halaman 1; Buku 3, halaman 6"
+    },
+    {
+      "term": "Rumah tangga",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Satu atau sekelompok orang yang mendiami sebagian atau seluruh bangunan fisik/sensus dan biasanya tinggal bersama serta makan dari satu dapur. Satu dapur berarti pengelolaan kebutuhan makan dan minum dilakukan secara bersama. Satu rumah tangga dapat terdiri atas satu keluarga atau lebih.",
+      "keywords": [
+        "ruta",
+        "rumah tangga",
+        "satu dapur",
+        "keluarga"
+      ],
+      "source": "Buku 2, halaman 14–15"
+    },
+    {
+      "term": "Anggota Rumah Tangga (ART)",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Semua orang yang biasanya bertempat tinggal di suatu rumah tangga dan/atau makan dari satu dapur, baik yang sedang berada di rumah maupun sementara tidak berada di rumah pada saat pendataan. ART merupakan gabungan ARTE dan ARTL.",
+      "keywords": [
+        "ART",
+        "anggota rumah tangga",
+        "satu dapur"
+      ],
+      "source": "Buku 2, halaman 15–16"
+    },
+    {
+      "term": "Anggota Rumah Tangga Ekonomi (ARTE)",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Anggota rumah tangga yang umumnya mempunyai hubungan keluarga dengan Kepala Rumah Tangga atau pasangan Kepala Rumah Tangga, tinggal bersama, serta makan dari satu dapur. Kebutuhan konsumsi barang/jasa ARTE diperhitungkan sebagai konsumsi rumah tangga.",
+      "keywords": [
+        "ARTE",
+        "anggota ekonomi",
+        "keluarga",
+        "KRT"
+      ],
+      "source": "Buku 2, halaman 16–17"
+    },
+    {
+      "term": "Anggota Rumah Tangga Lainnya (ARTL)",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Anggota rumah tangga yang tidak mempunyai hubungan keluarga dengan Kepala Rumah Tangga, tetapi tinggal atau menginap dan makan di rumah tangga tersebut karena ikatan kerja atau hubungan dibayar/membayar, baik dalam bentuk uang maupun barang. Contohnya orang mondok, asisten rumah tangga, sopir, dan tukang kebun yang menginap.",
+      "keywords": [
+        "ARTL",
+        "pekerja rumah tangga",
+        "orang mondok",
+        "asisten rumah tangga"
+      ],
+      "source": "Buku 2, halaman 27"
+    },
+    {
+      "term": "Kepala Rumah Tangga (KRT)",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Salah seorang anggota rumah tangga yang bertanggung jawab terhadap kebutuhan sehari-hari rumah tangga atau anggota rumah tangga yang dianggap, dituakan, atau ditunjuk sebagai kepala rumah tangga.",
+      "keywords": [
+        "KRT",
+        "kepala keluarga",
+        "kepala rumah tangga"
+      ],
+      "source": "Buku 2, halaman 17"
+    },
+    {
+      "term": "ARTE dewasa",
+      "category": "Rumah Tangga dan Anggota Rumah Tangga",
+      "definition": "Anggota Rumah Tangga Ekonomi yang berusia 13 tahun atau lebih. Dalam pedoman, ARTE dewasa menggunakan VPKRT27-BLp untuk mencatat pengeluaran pribadinya di luar rumah yang sering kali tidak diketahui secara rinci oleh anggota rumah tangga lainnya.",
+      "keywords": [
+        "ARTE dewasa",
+        "13 tahun",
+        "VPKRT27-BLp",
+        "pengeluaran pribadi"
+      ],
+      "source": "Buku 2, halaman 8; Buku 3, halaman 33–34"
+    },
+    {
+      "term": "Pengeluaran rumah tangga",
+      "category": "Pengeluaran Rumah Tangga",
+      "definition": "Pengeluaran rumah tangga yang dicatat dalam SPKRT 2027 terdiri atas pengeluaran konsumsi dan pengeluaran bukan konsumsi.",
+      "keywords": [
+        "pengeluaran",
+        "konsumsi",
+        "bukan konsumsi"
+      ],
+      "source": "Buku 2, halaman 10; Buku 3, halaman 33–34"
+    },
+    {
+      "term": "Pengeluaran konsumsi",
+      "category": "Pengeluaran Rumah Tangga",
+      "definition": "Pengeluaran atas seluruh barang/jasa yang diperoleh, dipakai, atau dibayar oleh rumah tangga dan digunakan untuk memenuhi kebutuhan konsumsi rumah tangga tersebut, tidak termasuk untuk keperluan usaha dan investasi.",
+      "keywords": [
+        "konsumsi",
+        "barang",
+        "jasa",
+        "kebutuhan rumah tangga"
+      ],
+      "source": "Buku 3, halaman 34"
+    },
+    {
+      "term": "Pengeluaran bukan konsumsi",
+      "category": "Pengeluaran Rumah Tangga",
+      "definition": "Pengeluaran atas seluruh barang/jasa yang digunakan rumah tangga untuk memenuhi kepentingan lainnya selain kebutuhan konsumsi rumah tangga, seperti pengeluaran untuk investasi dan keperluan modal usaha.",
+      "keywords": [
+        "bukan konsumsi",
+        "investasi",
+        "modal usaha"
+      ],
+      "source": "Buku 3, halaman 36"
+    },
+    {
+      "term": "Pengeluaran bukan konsumsi bukan untuk usaha",
+      "category": "Pengeluaran Rumah Tangga",
+      "definition": "Pengeluaran bukan konsumsi yang tidak ditujukan untuk usaha rumah tangga. Contohnya investasi, pembelian tanah atau bangunan, surat berharga, menabung, pesta yang tidak dikonsumsi rumah tangga, denda, pemberian kepada pihak lain, kehilangan uang/barang, premi asuransi, kontribusi dana pensiun, dan perbaikan besar rumah yang menambah nilai jual.",
+      "keywords": [
+        "bukan usaha",
+        "investasi",
+        "premi asuransi",
+        "sumbangan",
+        "perbaikan rumah"
+      ],
+      "source": "Buku 3, halaman 36"
+    },
+    {
+      "term": "Pengeluaran bukan konsumsi untuk usaha rumah tangga",
+      "category": "Pengeluaran Rumah Tangga",
+      "definition": "Pengeluaran bukan konsumsi yang berkaitan dengan kegiatan usaha rumah tangga, seperti pembelian bahan baku usaha, pembayaran utang usaha beserta bunganya jika ada, pembayaran sewa lahan/bangunan/peralatan untuk usaha, dan pembayaran pajak usaha.",
+      "keywords": [
+        "pengeluaran usaha",
+        "bahan baku",
+        "utang usaha",
+        "sewa alat",
+        "pajak usaha"
+      ],
+      "source": "Buku 3, halaman 36"
+    },
+    {
+      "term": "Konsep pemakaian",
+      "category": "Konsep Penghitungan Konsumsi",
+      "definition": "Konsep penghitungan pengeluaran konsumsi berdasarkan jumlah nilai seluruh barang/jasa yang benar-benar habis dikonsumsi atau dipakai oleh rumah tangga selama periode referensi survei. Digunakan untuk konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau pada VPKRT27-HR, VPKRT27-HRp, dan VPKRT27-LK.",
+      "keywords": [
+        "pemakaian",
+        "habis dikonsumsi",
+        "HR",
+        "HRp",
+        "LK"
+      ],
+      "source": "Buku 3, halaman 34–35"
+    },
+    {
+      "term": "Konsep akuisisi",
+      "category": "Konsep Penghitungan Konsumsi",
+      "definition": "Konsep penghitungan pengeluaran konsumsi berdasarkan nilai seluruh barang yang diperoleh dan/atau dikuasai secara fisik serta jasa yang telah digunakan/dikonsumsi rumah tangga selama periode referensi survei. Penghitungan tidak memperhatikan status pembayaran, sistem pembayaran, apakah barang sudah digunakan, maupun cara perolehannya. Digunakan untuk konsumsi bukan bahan makanan, makanan jadi, minuman, rokok, dan tembakau pada VPKRT27-BL, VPKRT27-BLp, dan VPKRT27-S.",
+      "keywords": [
+        "akuisisi",
+        "perolehan",
+        "dikuasai",
+        "BL",
+        "BLp",
+        "S"
+      ],
+      "source": "Buku 3, halaman 35–36"
+    },
+    {
+      "term": "Referensi waktu survei",
+      "category": "Periode Referensi dan Pencatatan",
+      "definition": "Waktu pemantauan atau periode survei yang digunakan sebagai batasan waktu untuk mencatat pengeluaran konsumsi rumah tangga. Untuk SPKRT 2027 ditetapkan satu tahun kalender, yaitu Januari–Desember 2027, yang dibagi menjadi empat triwulan.",
+      "keywords": [
+        "referensi waktu",
+        "periode survei",
+        "kalender 2027",
+        "triwulan"
+      ],
+      "source": "Buku 3, halaman 36–37"
+    },
+    {
+      "term": "Periode pencatatan konsumsi makanan",
+      "category": "Periode Referensi dan Pencatatan",
+      "definition": "Pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau menggunakan referensi periode survei selama satu minggu pada bulan ketiga dari masing-masing triwulan.",
+      "keywords": [
+        "satu minggu",
+        "bulan ketiga",
+        "makanan",
+        "HR",
+        "HRp"
+      ],
+      "source": "Buku 3, halaman 37"
+    },
+    {
+      "term": "Pencatatan pengeluaran bulanan",
+      "category": "Periode Referensi dan Pencatatan",
+      "definition": "Pengisian VPKRT27-BL dan VPKRT27-BLp dilakukan setiap bulan oleh rumah tangga terpilih selama satu triwulan. Kuesioner ini mencatat pengeluaran konsumsi bukan makanan dan pengeluaran bukan konsumsi.",
+      "keywords": [
+        "bulanan",
+        "BL",
+        "BLp",
+        "bukan makanan"
+      ],
+      "source": "Buku 2, halaman 8–10"
+    },
+    {
+      "term": "VPKRT27-BL",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner yang digunakan untuk mencatat pengeluaran konsumsi bukan makanan (selain bahan makanan, makanan jadi, minuman, rokok, dan tembakau) serta pengeluaran bukan konsumsi bulanan rumah tangga terpilih.",
+      "keywords": [
+        "BL",
+        "kuesioner bulanan",
+        "bukan makanan",
+        "bukan konsumsi"
+      ],
+      "source": "Buku 2, halaman 8–9"
+    },
+    {
+      "term": "VPKRT27-BLp",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner yang digunakan oleh anggota rumah tangga berusia 13 tahun atau lebih untuk mencatat pengeluaran pribadinya yang sering kali tidak diketahui secara rinci oleh Kepala Rumah Tangga atau ibu rumah tangga.",
+      "keywords": [
+        "BLp",
+        "pengeluaran pribadi",
+        "ARTE dewasa"
+      ],
+      "source": "Buku 2, halaman 8–9"
+    },
+    {
+      "term": "VPKRT27-HR",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner untuk mencatat rincian pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau rumah tangga secara harian selama satu minggu.",
+      "keywords": [
+        "HR",
+        "harian",
+        "makanan",
+        "minuman",
+        "tembakau"
+      ],
+      "source": "Buku 3, halaman 12–13 dan 33–34"
+    },
+    {
+      "term": "VPKRT27-HRp",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner untuk mencatat pengeluaran konsumsi bahan makanan, makanan jadi, minuman, rokok, dan tembakau ARTE dewasa ketika berada di luar rumah atau untuk keperluan pribadi yang tidak diketahui ARTE lainnya, secara harian selama satu minggu.",
+      "keywords": [
+        "HRp",
+        "ARTE dewasa",
+        "luar rumah",
+        "harian"
+      ],
+      "source": "Buku 3, halaman 12–13 dan 33–34"
+    },
+    {
+      "term": "VPKRT27-KK",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Dokumen untuk mencatat konversi kuantitas satuan lokal ke satuan standar serta estimasi nilai barang non-pembelian, seperti produksi sendiri atau pemberian.",
+      "keywords": [
+        "KK",
+        "konversi",
+        "satuan lokal",
+        "satuan standar",
+        "non-pembelian"
+      ],
+      "source": "Buku 3, halaman 12–13"
+    },
+    {
+      "term": "VPKRT27-LK",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner untuk mencatat rekapitulasi nilai konsumsi makanan, minuman, dan tembakau selama seminggu melalui agregasi VPKRT27-HR dan VPKRT27-HRp.",
+      "keywords": [
+        "LK",
+        "rekapitulasi",
+        "agregasi",
+        "HR",
+        "HRp"
+      ],
+      "source": "Buku 3, halaman 12–13"
+    },
+    {
+      "term": "VPKRT27-S",
+      "category": "Dokumen dan Kuesioner",
+      "definition": "Kuesioner untuk mencatat pengeluaran triwulanan yang terlewat dari VPKRT27-BL dan VPKRT27-BLp, karakteristik sosial ekonomi, pendapatan rumah tangga, serta kondisi dan fasilitas tempat tinggal.",
+      "keywords": [
+        "S",
+        "triwulanan",
+        "cross-check",
+        "pendapatan",
+        "sosial ekonomi"
+      ],
+      "source": "Buku 3, halaman 11–13 dan 32–33"
+    },
+    {
+      "term": "Pengeluaran konsumsi bukan makanan",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Pengeluaran konsumsi rumah tangga selain pengeluaran untuk bahan makanan, makanan jadi, minuman, rokok, dan tembakau. Contohnya sabun cuci, sabun mandi, produk perawatan diri, barang tahan lama, pembayaran listrik, uang muka, dan biaya perpanjangan STNK.",
+      "keywords": [
+        "bukan makanan",
+        "barang tahan lama",
+        "listrik",
+        "sabun",
+        "BL"
+      ],
+      "source": "Buku 2, halaman 8–9"
+    },
+    {
+      "term": "Barang tahan lama (durable goods)",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Barang yang masa manfaat atau penggunaannya relatif panjang. Dalam pedoman diberikan contoh televisi, kulkas, dan mesin cuci sebagai barang tahan lama yang pengeluarannya dicatat.",
+      "keywords": [
+        "durable goods",
+        "barang tahan lama",
+        "televisi",
+        "kulkas",
+        "mesin cuci"
+      ],
+      "source": "Buku 2, halaman 8–9"
+    },
+    {
+      "term": "Pemberian dari rumah tangga lain",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Cara perolehan barang/jasa yang diterima dari rumah tangga lain tanpa memberikan imbalan atau pembayaran apa pun. Nilainya diperkirakan berdasarkan harga umum yang berlaku untuk barang/jasa sejenis.",
+      "keywords": [
+        "pemberian",
+        "hadiah",
+        "hibah",
+        "rumah tangga lain"
+      ],
+      "source": "Buku 2, halaman 33–34; Buku 3, halaman 87–88"
+    },
+    {
+      "term": "Pemberian dari pihak lain selain rumah tangga",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Cara perolehan barang/jasa yang diterima dari institusi, organisasi, atau pihak selain rumah tangga tanpa imbalan atau pembayaran. Contohnya pemerintah, tempat ibadah, organisasi kemasyarakatan, LSM, partai politik, perusahaan, sekolah, atau lembaga lainnya. Nilainya diperkirakan berdasarkan harga umum barang/jasa sejenis.",
+      "keywords": [
+        "pemberian pihak lain",
+        "institusi",
+        "organisasi",
+        "bantuan"
+      ],
+      "source": "Buku 3, halaman 87–88"
+    },
+    {
+      "term": "Diberikan kepada pihak lain",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Barang/jasa yang diperoleh atau dimiliki rumah tangga tetapi tidak dikonsumsi atau dimanfaatkan oleh rumah tangga karena diberikan kepada pihak lain, seperti rumah tangga lain, lembaga, organisasi, panti asuhan, atau tempat ibadah. Nilainya diperkirakan berdasarkan harga umum barang/jasa sejenis.",
+      "keywords": [
+        "diberikan",
+        "sumbangan",
+        "hadiah",
+        "pihak lain"
+      ],
+      "source": "Buku 2, halaman 34; Buku 3, halaman 88"
+    },
+    {
+      "term": "Produksi sendiri",
+      "category": "Jenis Pengeluaran dan Cara Perolehan",
+      "definition": "Barang hasil produksi rumah tangga yang diperoleh bukan melalui pembelian. Dalam pedoman, barang hasil produksi sendiri termasuk cara perolehan lainnya dan nilainya diperkirakan berdasarkan harga umum yang berlaku untuk barang sejenis.",
+      "keywords": [
+        "produksi sendiri",
+        "non-pembelian",
+        "hasil produksi"
+      ],
+      "source": "Buku 2, halaman 34; Buku 3, halaman 88"
+    },
+    {
+      "term": "Satuan lokal",
+      "category": "Satuan dan Konversi",
+      "definition": "Satuan kuantitas setempat yang digunakan untuk menyatakan jumlah barang. VPKRT27-KK digunakan untuk mengonversi kuantitas dari satuan lokal menjadi satuan standar.",
+      "keywords": [
+        "satuan lokal",
+        "ukuran setempat",
+        "konversi"
+      ],
+      "source": "Buku 3, halaman 12–13"
+    },
+    {
+      "term": "Satuan standar",
+      "category": "Satuan dan Konversi",
+      "definition": "Satuan baku yang menjadi tujuan konversi kuantitas barang dari satuan lokal melalui dokumen VPKRT27-KK.",
+      "keywords": [
+        "satuan standar",
+        "konversi kuantitas",
+        "KK"
+      ],
+      "source": "Buku 3, halaman 12–13"
+    },
+    {
+      "term": "Nilai barang non-pembelian",
+      "category": "Satuan dan Konversi",
+      "definition": "Estimasi nilai barang yang diperoleh tanpa pembelian, misalnya dari produksi sendiri atau pemberian. Untuk pemberian dan cara perolehan tertentu, pedoman mengarahkan perkiraan nilai berdasarkan harga umum yang berlaku untuk barang/jasa sejenis.",
+      "keywords": [
+        "non-pembelian",
+        "estimasi nilai",
+        "harga umum",
+        "pemberian"
+      ],
+      "source": "Buku 3, halaman 12–13 dan 87–88"
+    },
+    {
+      "term": "Akuisisi barang",
+      "category": "Konsep Penghitungan Konsumsi",
+      "definition": "Proses diperolehnya barang dan/atau barang dikuasai secara fisik oleh rumah tangga. Dalam konsep akuisisi, proses akuisisi barang harus terjadi dalam periode referensi survei agar nilainya dihitung.",
+      "keywords": [
+        "akuisisi barang",
+        "perolehan",
+        "penguasaan fisik"
+      ],
+      "source": "Buku 3, halaman 35"
+    },
+    {
+      "term": "Penggunaan jasa",
+      "category": "Konsep Penghitungan Konsumsi",
+      "definition": "Dalam konsep akuisisi, akuisisi jasa terjadi ketika jasa tersebut digunakan. Jika jasa belum atau tidak digunakan dalam periode referensi survei, nilai pengeluaran konsumsinya tidak dihitung meskipun telah dibayar.",
+      "keywords": [
+        "jasa",
+        "akuisisi jasa",
+        "penggunaan jasa"
+      ],
+      "source": "Buku 3, halaman 35"
+    },
+    {
+      "term": "Jenis pasar",
+      "category": "Tempat Memperoleh Barang dan Jasa",
+      "definition": "Keterangan mengenai jenis pasar atau tempat memperoleh barang/jasa yang dicatat pada kuesioner. Buku 2 menjelaskan kategori seperti pasar tradisional dan pasar modern.",
+      "keywords": [
+        "jenis pasar",
+        "tempat memperoleh",
+        "pasar tradisional",
+        "pasar modern"
+      ],
+      "source": "Buku 2, halaman 34–35"
+    },
+    {
+      "term": "Pasar tradisional",
+      "category": "Tempat Memperoleh Barang dan Jasa",
+      "definition": "Tempat usaha yang ditata, dibangun, dan dikelola oleh pemerintah, pemerintah daerah, swasta, BUMN/BUMD, berupa toko/kios, los, dan tenda yang dimiliki/dikelola pedagang kecil dan menengah, swadaya masyarakat, atau koperasi serta UMK-M, dengan proses jual beli melalui tawar-menawar.",
+      "keywords": [
+        "pasar tradisional",
+        "tawar-menawar",
+        "kios",
+        "los"
+      ],
+      "source": "Buku 2, halaman 34–35"
+    },
+    {
+      "term": "Pasar modern",
+      "category": "Tempat Memperoleh Barang dan Jasa",
+      "definition": "Toko fisik dengan sistem pelayanan mandiri yang menjual berbagai jenis barang secara eceran, mencakup makanan maupun bukan makanan. Bentuknya dapat berupa supermarket, hypermarket, atau grosir/perkulakan.",
+      "keywords": [
+        "pasar modern",
+        "supermarket",
+        "hypermarket",
+        "perkulakan"
+      ],
+      "source": "Buku 2, halaman 35"
+    }
+  ]
 }
