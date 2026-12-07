@@ -500,10 +500,31 @@ async function releaseThisDevice() {
   }
 }
 
-onMessage(messaging, payload => {
+onMessage(messaging, async payload => {
  const title = payload.notification?.title || "SPKRT 2027";
  const body = payload.notification?.body || "Ada pengingat kegiatan untuk Anda.";
+
+ // Pesan FCM diterima ketika aplikasi sedang terbuka.
  showNotificationMessage("Pesan baru diterima: " + title + " — " + body);
+
+ // Tampilkan pesan sebagai notifikasi sistem jika izin sudah diberikan.
+ try {
+  if ("Notification" in window && Notification.permission === "granted") {
+   const registration = await navigator.serviceWorker.ready;
+   await registration.showNotification(title, {
+    body: body,
+    icon: "https://putuwiraw.github.io/spkrt-2027-app/icon-192.png",
+    badge: "https://putuwiraw.github.io/spkrt-2027-app/icon-192.png",
+    tag: payload.data?.notification_id || ("spkrt-" + Date.now()),
+    data: {
+     url: "https://putuwiraw.github.io/spkrt-2027-app/"
+    }
+   });
+  }
+ } catch (error) {
+  console.error("Gagal menampilkan notifikasi foreground:", error);
+  showNotificationMessage("Pesan diterima, tetapi notifikasi layar tidak berhasil ditampilkan.");
+ }
 });
 
 let conceptItems=[];
