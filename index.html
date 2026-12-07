@@ -21,7 +21,7 @@ label{display:block;font-size:13px;font-weight:bold;margin:19px 0 8px}input{widt
 .welcome{font-size:19px;font-weight:bold;margin-bottom:5px}.date-text{color:var(--muted);font-size:12px}.section-title{font-weight:bold;margin:25px 0 13px;font-size:16px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.stat{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
 .stat-icon{font-size:22px}.stat-number{font-size:25px;font-weight:bold;margin-top:9px}.stat-label{color:var(--muted);font-size:12px;margin-top:4px}
-.card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px;background:#fff}.schedule-month{border:1px solid var(--line);border-radius:13px;margin:12px 0;background:#fff;overflow:hidden}.schedule-month summary{list-style:none;cursor:pointer;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:bold;color:var(--ink)}.schedule-month summary::-webkit-details-marker{display:none}.schedule-month summary:after{content:"＋";color:var(--orange-dark);font-size:18px}.schedule-month[open] summary:after{content:"−"}.schedule-month-count{font-size:11px;font-weight:normal;color:var(--muted);margin-left:auto}.schedule-month-content{padding:0 12px 5px}.schedule-month-content .card{margin-bottom:9px}.card-title{font-weight:bold;font-size:14px}
+.card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:11px;background:#fff}.schedule-card{background:#F1F1F1;border-color:#E5E5E5}.schedule-card.is-today{background:#EAF6ED;border-color:#A8D5B5}.tag-muted{background:#E5E5E5;color:#666}.tag-today{background:#DDF3E4;color:#176B38}.schedule-month{border:1px solid var(--line);border-radius:13px;margin:12px 0;background:#fff;overflow:hidden}.schedule-month summary{list-style:none;cursor:pointer;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:bold;color:var(--ink)}.schedule-month summary::-webkit-details-marker{display:none}.schedule-month summary:after{content:"＋";color:var(--orange-dark);font-size:18px}.schedule-month[open] summary:after{content:"−"}.schedule-month-count{font-size:11px;font-weight:normal;color:var(--muted);margin-left:auto}.schedule-month-content{padding:0 12px 5px}.schedule-month-content .card{margin-bottom:9px}.card-title{font-weight:bold;font-size:14px}
 .card-desc{color:var(--muted);font-size:12px;line-height:1.6;margin-top:6px;white-space:pre-wrap}.tag{display:inline-block;padding:5px 9px;background:var(--cream);color:#8A5A0A;border-radius:20px;font-size:10px;margin-top:9px;font-weight:bold} .tag-overdue{background:#fff1f0;color:#b42318}
 .empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
@@ -328,9 +328,13 @@ function renderAdmin(){
 }
 
 function renderScheduleCard(item,todayKey){
- const overdue=item.sortKey>0&&item.sortKey<todayKey;
- const label=overdue?"SUDAH LEWAT":"AKTIF";
- return card(item.title,item.date+(item.desc?" • "+item.desc:""),label,overdue?"tag-overdue":"");
+ // Penanda hanya mengikuti tanggal jadwal: hijau jika tepat hari ini,
+ // abu-abu untuk semua tanggal lainnya (sudah lewat maupun akan datang).
+ const isToday=item.sortKey>0&&item.sortKey===todayKey;
+ const label=isToday?"HARI INI":"JADWAL";
+ const cardClass=isToday?"schedule-card is-today":"schedule-card";
+ const tagClass=isToday?"tag-today":"tag-muted";
+ return `<div class="card ${cardClass}"><div class="card-title">${esc(item.title)}</div><div class="card-desc">${esc(item.date+(item.desc?" • "+item.desc:""))}</div><div class="tag ${tagClass}">${label}</div></div>`;
 }
 
 function renderGroupedSchedules(){
