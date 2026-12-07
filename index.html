@@ -112,7 +112,7 @@ async function getCurrentPushToken() {
   });
 }
 
-async function saveDeviceTokenForCurrentUser(token) {
+async function saveDeviceTokenForCurrentUser(token, force = false) {
   if (!currentUser || !currentPetugas || !token) return;
   const deviceId = getDeviceId();
   const cacheKey = `spkrt2027_fcm_saved_${deviceId}`;
@@ -121,7 +121,7 @@ async function saveDeviceTokenForCurrentUser(token) {
     const saved = JSON.parse(localStorage.getItem(cacheKey) || "null");
     // Hindari write setiap login. Perbarui jika akun/token berubah atau
     // maksimal setelah 7 hari untuk rekonsiliasi token perangkat.
-    if (saved && saved.uid === currentUser.uid && saved.token === token &&
+    if (!force && saved && saved.uid === currentUser.uid && saved.token === token &&
         now - Number(saved.savedAt || 0) < 7 * 24 * 60 * 60 * 1000) return;
   } catch (_) {}
   await setDoc(doc(db, "fcm_tokens", deviceId), {
@@ -454,7 +454,7 @@ async function enablePushNotifications() {
    return;
   }
   localStorage.removeItem(DEVICE_RELEASED_KEY);
-  await saveDeviceTokenForCurrentUser(token);
+  await saveDeviceTokenForCurrentUser(token, true);
   showNotificationMessage("Notifikasi berhasil diaktifkan untuk akun ini pada perangkat ini.");
   if (button) button.textContent = "✓ Notifikasi Aktif";
  } catch (error) {
