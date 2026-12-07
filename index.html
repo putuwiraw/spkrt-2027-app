@@ -63,9 +63,10 @@ footer{text-align:center;color:#aaa;font-size:10px;padding:18px}.loading{text-al
 <div id="schedulePage" class="hidden"><h2>📅 Jadwal Kegiatan</h2><p class="muted">Daftar jadwal kegiatan lapangan SPKRT 2027.</p><div id="scheduleList"></div></div>
 <div id="announcementPage" class="hidden"><h2>📢 Pengumuman</h2><p class="muted">Informasi dan arahan untuk petugas.</p><div id="announcementList"></div></div>
 <div id="taskPage" class="hidden"><h2>📝 Tugas Khusus</h2><p class="muted">Daftar tugas dan tindak lanjut.</p><div id="taskList"></div></div>
+<div id="conceptPage" class="hidden"><h2>📖 Konsep dan Definisi</h2><p class="muted">Referensi konsep SPKRT 2027. Konten disimpan bersama aplikasi dan tidak dibaca dari Firestore.</p><input id="conceptSearch" type="search" placeholder="Cari konsep atau definisi..." aria-label="Cari konsep atau definisi" style="margin:12px 0 16px"><div id="conceptList"><div class="loading">Memuat referensi lokal...</div></div></div>
 <div id="adminPage" class="hidden"><h2>📊 Dashboard Monitoring</h2><p class="muted">Pemantauan tugas khusus seluruh petugas SPKRT 2027.</p><div class="stats"><div class="stat"><div class="stat-icon">👥</div><div class="stat-number" id="adminPetugasCount">0</div><div class="stat-label">Petugas aktif</div></div><div class="stat"><div class="stat-icon">📝</div><div class="stat-number" id="adminTaskCount">0</div><div class="stat-label">Total tugas aktif</div></div><div class="stat"><div class="stat-icon">✅</div><div class="stat-number" id="adminDoneCount">0</div><div class="stat-label">Tugas selesai</div></div><div class="stat"><div class="stat-icon">⏳</div><div class="stat-number" id="adminPendingCount">0</div><div class="stat-label">Belum selesai</div></div></div><div class="card"><div class="card-title">Persentase penyelesaian</div><div class="stat-number" id="adminPercent">0%</div><div class="progress"><span id="adminProgress" style="width:0%"></span></div></div><div class="admin-tools"><label for="kabupatenFilter" style="margin:0">Filter Kabupaten/Kota</label><select id="kabupatenFilter"><option value="SEMUA">Semua Kabupaten/Kota</option></select></div><div class="admin-section"><div class="card-title">Rekap per Kabupaten/Kota</div><div id="adminKabupatenTable"></div></div><div class="admin-section"><div class="card-title">Rekap per Petugas</div><div id="adminPetugasTable"></div></div><div class="admin-section"><div class="card-title">Daftar Tugas</div><div id="adminTaskTable"></div></div></div>
 </main><footer>BPS Bali - SPKRT 2027 • FIELD COMMAND CENTRE</footer>
-<nav><button class="active" data-page="dashboardPage"><span>🏠</span>Beranda</button><button data-page="schedulePage"><span>📅</span>Jadwal</button><button data-page="announcementPage"><span>📢</span>Info</button><button data-page="taskPage" id="taskNav"><span>📝</span>Tugas</button><button data-page="adminPage" id="adminNav" class="hidden"><span>📊</span>Monitoring</button></nav>
+<nav><button class="active" data-page="dashboardPage"><span>🏠</span>Beranda</button><button data-page="schedulePage"><span>📅</span>Jadwal</button><button data-page="announcementPage"><span>📢</span>Info</button><button data-page="taskPage" id="taskNav"><span>📝</span>Tugas</button><button data-page="conceptPage"><span>📖</span>Konsep</button><button data-page="adminPage" id="adminNav" class="hidden"><span>📊</span>Monitoring</button></nav>
 </section></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -114,6 +115,15 @@ async function getCurrentPushToken() {
 async function saveDeviceTokenForCurrentUser(token) {
   if (!currentUser || !currentPetugas || !token) return;
   const deviceId = getDeviceId();
+  const cacheKey = `spkrt2027_fcm_saved_${deviceId}`;
+  const now = Date.now();
+  try {
+    const saved = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    // Hindari write setiap login. Perbarui jika akun/token berubah atau
+    // maksimal setelah 7 hari untuk rekonsiliasi token perangkat.
+    if (saved && saved.uid === currentUser.uid && saved.token === token &&
+        now - Number(saved.savedAt || 0) < 7 * 24 * 60 * 60 * 1000) return;
+  } catch (_) {}
   await setDoc(doc(db, "fcm_tokens", deviceId), {
     device_id: deviceId,
     uid: currentUser.uid,
@@ -126,6 +136,7 @@ async function saveDeviceTokenForCurrentUser(token) {
     device_label: (navigator.userAgent || "Perangkat web").slice(0, 120),
     updated_at: serverTimestamp()
   }, { merge: true });
+  try { localStorage.setItem(cacheKey, JSON.stringify({uid:currentUser.uid,token,savedAt:now})); } catch (_) {}
 }
 
 function showMessage(message,type=""){const el=$("loginMessage");el.textContent=message;el.className="message"+(type?" "+type:"");}
@@ -192,9 +203,55 @@ async function getPetugas(email, uid){
  return s.docs[0].data();
 }
 async function getRows(name){const s=await getDocs(collection(db,name));return s.docs.map(d=>d.data());}
+
+// Cache jadwal dan pengumuman per akun pada perangkat. Cache mengurangi
+// pembacaan berulang saat aplikasi dibuka kembali; data tugas/status tetap
+// diperiksa dari server saat sesi dimulai.
+function readLocalCache(key, ttlMs){
+ try{
+  const raw=localStorage.getItem(key);
+  if(!raw)return null;
+  const saved=JSON.parse(raw);
+  if(!saved || !Array.isArray(saved.data))return null;
+  return {data:saved.data,fresh:(Date.now()-saved.savedAt)<ttlMs};
+ }catch(_){return null;}
+}
+function writeLocalCache(key,data){
+ try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}));}catch(e){console.warn("Cache lokal tidak dapat disimpan:",e);}
+}
+async function getPublishedSchedules(uid){
+ const key=`spkrt2027_${uid}_jadwal_v1`;
+ const cached=readLocalCache(key,60*60*1000);
+ if(cached?.fresh)return cached.data;
+ try{
+  const snap=await getDoc(doc(db,"publikasi","jadwal_aktif"));
+  if(!snap.exists())throw new Error("Dokumen publikasi jadwal belum tersedia. Admin perlu menjalankan sinkronisasi versi terbaru.");
+  const raw=snap.data().items_json||"[]";
+  const rows=JSON.parse(raw);
+  if(!Array.isArray(rows))throw new Error("Format publikasi jadwal tidak valid.");
+  writeLocalCache(key,rows);
+  return rows;
+ }catch(e){
+  if(cached?.data?.length){console.warn("Menggunakan cache jadwal karena pembaruan gagal:",e);return cached.data;}
+  throw e;
+ }
+}
+async function getAnnouncementsCached(uid){
+ const key=`spkrt2027_${uid}_pengumuman_v1`;
+ const cached=readLocalCache(key,10*60*1000);
+ if(cached?.fresh)return cached.data;
+ try{
+  const rows=await getRows("pengumuman");
+  writeLocalCache(key,rows);
+  return rows;
+ }catch(e){
+  if(cached?.data)return cached.data;
+  throw e;
+ }
+}
 async function loadData(user){
  const isAdmin=String(currentPetugas?.role||"").toUpperCase()==="ADMIN";
- const common=[getRows("jadwal"),getRows("pengumuman")];
+ const common=[getPublishedSchedules(user.uid),getAnnouncementsCached(user.uid)];
  if(isAdmin){
   const [jr,ar,pr,tr,sr]=await Promise.all([...common,getRows("petugas"),getRows("tugas_khusus"),getRows("status_tugas")]);
   appData.petugas=pr.filter(p=>String(p.status_akun||"").toUpperCase()==="AKTIF" && String(p.role||"").toUpperCase()==="PETUGAS");
@@ -449,6 +506,38 @@ onMessage(messaging, payload => {
  showNotificationMessage("Pesan baru diterima: " + title + " — " + body);
 });
 
+let conceptItems=[];
+async function loadConcepts(){
+ const target=$("conceptList");
+ try{
+  const response=await fetch("./konsep-definisi.json",{cache:"no-cache"});
+  if(!response.ok)throw new Error("File konsep-definisi.json belum tersedia.");
+  const data=await response.json();
+  conceptItems=Array.isArray(data.items)?data.items:[];
+  renderConcepts($("conceptSearch")?.value||"");
+ }catch(e){
+  console.warn("Referensi konsep lokal belum dapat dimuat:",e);
+  if(target)target.innerHTML='<div class="empty">Referensi lokal belum tersedia. Pastikan file konsep-definisi.json ikut diunggah bersama aplikasi.</div>';
+ }
+}
+function renderConcepts(keyword=""){
+ const target=$("conceptList");
+ if(!target)return;
+ const q=String(keyword||"").trim().toLocaleLowerCase("id-ID");
+ const filtered=conceptItems.filter(x=>{
+  const hay=[x.term,x.definition,x.category,...(x.keywords||[])].join(" ").toLocaleLowerCase("id-ID");
+  return !q||hay.includes(q);
+ });
+ if(!filtered.length){
+  target.innerHTML='<div class="empty">Belum ada materi konsep dan definisi yang dapat ditampilkan. Konten akan diisi berdasarkan dokumen resmi SPKRT 2027.</div>';
+  return;
+ }
+ const groups={};
+ filtered.forEach(x=>(groups[x.category||"Lainnya"]??=[]).push(x));
+ target.innerHTML=Object.entries(groups).map(([category,items])=>`<div class="section-title">${esc(category)}</div>${items.map(x=>`<div class="card"><div class="card-title">${esc(x.term)}</div><div class="card-desc">${esc(x.definition)}</div>${x.source?`<div class="tag">Sumber: ${esc(x.source)}</div>`:""}</div>`).join("")}`).join("");
+}
+$("conceptSearch")?.addEventListener("input",e=>renderConcepts(e.target.value));
+
 async function showApp(user){
  $("loginScreen").classList.add("hidden");$("mainScreen").classList.remove("hidden");
  $("upcoming").innerHTML='<div class="loading">Memuat data dari Firebase...</div>';
@@ -462,7 +551,7 @@ async function showApp(user){
   $("namaPetugas").textContent=p.nama_petugas||"Petugas";$("wilayahPetugas").textContent=isAdmin?"Akses administrator SPKRT 2027":(p.kabupaten?"Kabupaten/Kota: "+p.kabupaten:"");
   $("adminNav").classList.toggle("hidden",!isAdmin);
   $("taskNav").classList.toggle("hidden",isAdmin);
-  await loadData(user);
+  await Promise.all([loadData(user),loadConcepts()]);
 
   await refreshNotificationStatus();
  }catch(e){console.error(e);currentPetugas=null;currentUser=null;await signOut(auth);$("mainScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");showMessage(e.message||"Gagal memuat data. Periksa aturan keamanan Firestore.","error");}
@@ -475,7 +564,7 @@ $("loginForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.textContent="Masuk Aplikasi →";}
 });
 $("logoutButton").addEventListener("click",async()=>{await signOut(auth);$("password").value="";});
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{["dashboardPage","schedulePage","announcementPage","taskPage","adminPage"].forEach(id=>$(id).classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");window.scrollTo(0,0);}));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{["dashboardPage","schedulePage","announcementPage","taskPage","conceptPage","adminPage"].forEach(id=>$(id).classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");window.scrollTo(0,0);}));
 $("kabupatenFilter").addEventListener("change",()=>{if(String(currentPetugas?.role||"").toUpperCase()==="ADMIN")renderAdmin();});
 $("enableNotificationButton").addEventListener("click", enablePushNotifications);
 $("releaseDeviceButton").addEventListener("click", releaseThisDevice);
