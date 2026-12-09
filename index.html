@@ -64,9 +64,19 @@ footer{text-align:center;color:#aaa;font-size:10px;padding:18px}.loading{text-al
 <div id="announcementPage" class="hidden"><h2>📢 Pengumuman</h2><p class="muted">Informasi dan arahan untuk petugas.</p><div id="announcementList"></div></div>
 <div id="taskPage" class="hidden"><h2>📝 Tugas Khusus</h2><p class="muted">Daftar tugas dan tindak lanjut.</p><div id="taskList"></div></div>
 <div id="conceptPage" class="hidden"><h2>📖 Konsep dan Definisi</h2><p class="muted">Referensi konsep SPKRT 2027.</p><input id="conceptSearch" type="search" placeholder="Cari konsep atau definisi..." aria-label="Cari konsep atau definisi" style="margin:12px 0 16px"><div id="conceptList"><div class="loading">Memuat referensi lokal...</div></div></div>
+<div id="masterPage" class="hidden">
+ <h2>🔎 Master Kode</h2>
+ <p class="muted">Referensi pencarian kode komoditas dan kualitas SPKRT 2027.</p>
+ <div class="card" style="margin-top:18px">
+  <div class="card-title">Master Kode SPKRT 2027</div>
+  <div class="card-desc">Website Master Kode SPKRT 2027 sedang dalam tahap persiapan dan akan segera dirilis. Setelah tersedia, petugas dapat melakukan pencarian kode komoditas dan kualitas secara langsung melalui website resmi.</div>
+  <div class="tag">SEGERA DIRILIS</div>
+ </div>
+ <div class="notice">Informasi tautan akses akan disampaikan setelah website resmi dirilis.</div>
+</div>
 <div id="adminPage" class="hidden"><h2>📊 Dashboard Monitoring</h2><p class="muted">Pemantauan tugas khusus seluruh petugas SPKRT 2027.</p><div class="stats"><div class="stat"><div class="stat-icon">👥</div><div class="stat-number" id="adminPetugasCount">0</div><div class="stat-label">Petugas aktif</div></div><div class="stat"><div class="stat-icon">📝</div><div class="stat-number" id="adminTaskCount">0</div><div class="stat-label">Total tugas aktif</div></div><div class="stat"><div class="stat-icon">✅</div><div class="stat-number" id="adminDoneCount">0</div><div class="stat-label">Tugas selesai</div></div><div class="stat"><div class="stat-icon">⏳</div><div class="stat-number" id="adminPendingCount">0</div><div class="stat-label">Belum selesai</div></div></div><div class="card"><div class="card-title">Persentase penyelesaian</div><div class="stat-number" id="adminPercent">0%</div><div class="progress"><span id="adminProgress" style="width:0%"></span></div></div><div class="admin-tools"><label for="kabupatenFilter" style="margin:0">Filter Kabupaten/Kota</label><select id="kabupatenFilter"><option value="SEMUA">Semua Kabupaten/Kota</option></select></div><div class="admin-section"><div class="card-title">Rekap per Kabupaten/Kota</div><div id="adminKabupatenTable"></div></div><div class="admin-section"><div class="card-title">Rekap per Petugas</div><div id="adminPetugasTable"></div></div><div class="admin-section"><div class="card-title">Daftar Tugas</div><div id="adminTaskTable"></div></div></div>
 </main><footer>BPS Bali - SPKRT 2027 • FIELD COMMAND CENTRE</footer>
-<nav><button class="active" data-page="dashboardPage"><span>🏠</span>Beranda</button><button data-page="schedulePage"><span>📅</span>Jadwal</button><button data-page="announcementPage"><span>📢</span>Info</button><button data-page="taskPage" id="taskNav"><span>📝</span>Tugas</button><button data-page="conceptPage"><span>📖</span>Konsep</button><button data-page="adminPage" id="adminNav" class="hidden"><span>📊</span>Monitoring</button></nav>
+<nav><button class="active" data-page="dashboardPage"><span>🏠</span>Beranda</button><button data-page="schedulePage"><span>📅</span>Jadwal</button><button data-page="announcementPage"><span>📢</span>Info</button><button data-page="taskPage" id="taskNav"><span>📝</span>Tugas</button><button data-page="conceptPage"><span>📖</span>Konsep</button><button data-page="masterPage"><span>🔎</span>Master Kode</button><button data-page="adminPage" id="adminNav" class="hidden"><span>📊</span>Monitoring</button></nav>
 </section></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -589,7 +599,7 @@ $("loginForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.textContent="Masuk Aplikasi →";}
 });
 $("logoutButton").addEventListener("click",async()=>{await signOut(auth);$("password").value="";});
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{["dashboardPage","schedulePage","announcementPage","taskPage","conceptPage","adminPage"].forEach(id=>$(id).classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");window.scrollTo(0,0);}));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{["dashboardPage","schedulePage","announcementPage","taskPage","conceptPage","masterPage","adminPage"].forEach(id=>$(id).classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");window.scrollTo(0,0);}));
 $("kabupatenFilter").addEventListener("change",()=>{if(String(currentPetugas?.role||"").toUpperCase()==="ADMIN")renderAdmin();});
 $("enableNotificationButton").addEventListener("click", enablePushNotifications);
 $("releaseDeviceButton").addEventListener("click", releaseThisDevice);
